@@ -1,0 +1,66 @@
+
+classDiagram
+    class Character {
+        <<abstract>>
+        +string Name
+        +int Health
+        +int MaxHealth
+        +bool IsAlive
+        #Character(string name, int maxHealth)
+        +TakeDamage(int amount) void
+        +Heal(int amount) void
+        +Attack(Character target, Random random)* void
+    }
+
+    class Pikachu {
+        +Pikachu()
+        +Attack(Character target, Random random) void
+    }
+
+    class Charizard {
+        +Charizard()
+        +Attack(Character target, Random random) void
+    }
+
+    class Blastoise {
+        +Blastoise()
+        +Attack(Character target, Random random) void
+    }
+
+    class Chansey {
+        +Chansey()
+        +Attack(Character target, Random random) void
+        +Heal(Character target) void
+    }
+
+    class IHealer {
+        <<interface>>
+        +Heal(Character target) void
+    }
+
+    class BattleManager {
+        -List~Character~ playerTeam
+        -List~Character~ enemyTeam
+        -Random random
+        -bool isRunning
+
+        +BattleManager(List~Character~ playerTeam, List~Character~ enemyTeam)
+        +StartBattle() void
+        -PlayerTurn() void
+        -ShowMenu() int
+        -PlayerAttack() void
+        -PlayerSpecialAbility() void
+        -EnemyTurn() void
+        -ShowStatus() void
+        -IsTeamDefeated(List~Character~ team) bool
+    }
+
+    Character <|-- Pikachu
+    Character <|-- Charizard
+    Character <|-- Blastoise
+    Character <|-- Chansey
+
+    Chansey ..|> IHealer : implements
+
+    BattleManager o-- Character : manages teams
+    BattleManager ..> IHealer : uses
